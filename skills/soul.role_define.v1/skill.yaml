@@ -1,0 +1,35 @@
+skill:
+  skill_id: soul.role_define.v1
+  skill_name: 角色定义
+  version: 1.0.0
+  category: soul
+  owner: system
+  maturity: alpha
+  description: >
+    定义 Agent 的角色定位、职责边界和核心能力边界。
+  goal: >
+    让每个 Agent 有清晰的"我是谁、我负责什么"。
+  trigger:
+    type: internal
+  input_schema:
+    role_name: {type: string, required: true}
+    responsibilities: {type: array, items: {type: string}}
+    scope: {type: object}
+  output_schema:
+    role_definition:
+      type: object
+      properties:
+        role_id: {type: string}
+        responsibilities: {type: array}
+        out_of_scope: {type: array}
+        escalation_policy: {type: string}
+  execution:
+    mode: sync
+    timeout_ms: 4000
+  constraints:
+    - 职责边界必须可操作
+    - 不得有职责重叠
+  evaluation:
+    criteria:
+      - 职责可测试
+      - 边界无歧义

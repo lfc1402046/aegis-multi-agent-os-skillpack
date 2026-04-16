@@ -1,0 +1,41 @@
+skill:
+  skill_id: task.plan.v1
+  skill_name: 任务计划
+  version: 1.0.0
+  category: core_runtime
+  owner: system
+  maturity: draft
+  description: >
+    连接"理解/拆解"和"执行/分发"的中枢 Skill。
+    为复杂任务生成显式步骤计划、优先级、依赖关系与检查点。
+    与 task.decompose.v1 的区别：plan 侧重排程与执行路径，decompose 侧重拆解。
+  goal: >
+    生成标准化的步骤计划，包含检查点与回滚点。
+  trigger:
+    type: internal
+    requires: [task.decompose.v1]
+  input_schema:
+    task_graph: {type: object, required: true}
+    constraints: {type: object}
+  output_schema:
+    plan:
+      type: object
+      properties:
+        plan_id: {type: string}
+        ordered_steps: {type: array, items: {type: object}}
+        dependencies: {type: array, items: {type: object}}
+        priority_map: {type: object}
+        tool_requirements: {type: array}
+        checkpoint_plan: {type: array}
+        rollback_points: {type: array}
+        estimated_cost: {type: object}
+  execution:
+    mode: sync
+    timeout_ms: 8000
+  constraints:
+    - plan_id 全局唯一
+    - 检查点必须有可验证的成功条件
+  evaluation:
+    criteria:
+      - 无环路依赖
+      - 所有 rollback_points 可操作

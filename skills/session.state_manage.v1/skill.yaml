@@ -1,0 +1,31 @@
+skill:
+  skill_id: session.state_manage.v1
+  skill_name: 会话状态管理
+  version: 1.0.0
+  category: core_runtime
+  owner: system
+  maturity: draft
+  description: >
+    管理会话状态、阶段状态、挂起恢复与会话收尾。
+    支持多 Agent 模式下的状态快照与跨会话恢复。
+  goal: >
+    任务可挂起、可恢复、可追踪完整生命周期。
+  trigger:
+    type: system
+    always_run: true
+  input_schema:
+    session_id: {type: string, required: true}
+    event: {type: string, enum: [suspend, resume, snapshot, close]}
+  output_schema:
+    session_state: {type: object}
+    snapshot_id: {type: string}
+    resumed_from: {type: string}
+  execution:
+    mode: sync
+    timeout_ms: 2000
+  constraints:
+    - 快照必须包含完整上下文
+    - 恢复后状态一致
+  evaluation:
+    criteria:
+      - 恢复后一致率 >= 99%

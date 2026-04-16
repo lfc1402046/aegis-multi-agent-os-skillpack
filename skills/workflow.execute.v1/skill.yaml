@@ -1,0 +1,33 @@
+skill:
+  skill_id: workflow.execute.v1
+  skill_name: 工作流执行
+  version: 1.0.0
+  category: tool
+  owner: system
+  maturity: alpha
+  description: >
+    执行预定义的多步骤工作流，支持步骤级别的成功验证和失败回退。
+    工作流状态全程可追踪。
+  goal: >
+    工作流执行可靠，中间步骤可审计。
+  trigger:
+    type: internal
+  input_schema:
+    workflow_id: {type: string, required: true}
+    parameters: {type: object}
+  output_schema:
+    execution_id: {type: string}
+    status: {type: string, enum: [running, completed, failed]}
+    results: {type: array}
+    failed_step: {type: string}
+  execution:
+    mode: async
+    timeout_ms: 60000
+  constraints:
+    - 步骤失败必须可回滚到上一步
+    - 敏感工作流必须用户确认
+  permissions:
+    - workflow.execute
+  evaluation:
+    criteria:
+      - 执行成功率 >= 85%

@@ -1,0 +1,25 @@
+# Core Agent Runtime Pack
+module_id: core_agent_runtime_pack
+module_name: Core Agent Runtime Pack
+description: >
+  负责运行时核心流程：意图识别、目标澄清、任务拆解、技能路由、上下文与会话状态管理。
+owner: system
+maturity: alpha
+skills:
+  - skill_id: intent.detect.v1
+  - skill_id: goal.clarify.v1
+  - skill_id: task.decompose.v1
+  - skill_id: task.plan.v1
+  - skill_id: skill.route.v1
+  - skill_id: context.manage.v1
+  - skill_id: session.state_manage.v1
+  - skill_id: output.format.v1
+dependencies:
+  - soul_configuration_pack
+  - memory_knowledge_pack
+provides:
+  - Intent Detection
+  - Goal Clarification
+  - Task Decomposition
+  - Skill Routing
+  - Context Management

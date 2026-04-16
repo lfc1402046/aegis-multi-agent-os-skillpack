@@ -1,0 +1,29 @@
+# Evolution Governance Pack
+module_id: evolution_governance_pack
+module_name: Evolution & Governance Pack
+description: >
+  负责反馈收集、版本比较、评估、优化与灰度发布。
+  让系统具备持续自我改进能力，与 Reliability 联动，避免自动优化破坏稳定性。
+owner: system
+maturity: alpha
+skills:
+  - skill_id: feedback.collect.v1
+  - skill_id: evolution.weekly_assess.v1
+  - skill_id: evolution.monthly_report.v1
+  - skill_id: evolution.prompt_optimize.v1
+  - skill_id: evolution.skill_optimize.v1
+  - skill_id: evolution.shadow_release.v1
+  - skill_id: evolution.version_compare.v1
+  - skill_id: evolution.rollback_recommend.v1
+dependencies:
+  - safety_reliability_pack
+  - memory_knowledge_pack
+provides:
+  - Feedback Collection
+  - Weekly Assessment
+  - Monthly Report
+  - Prompt Optimization
+  - Skill Optimization
+  - Shadow Release
+  - Version Comparison
+  - Rollback Recommendation

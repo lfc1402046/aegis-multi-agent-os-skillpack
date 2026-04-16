@@ -1,0 +1,31 @@
+skill:
+  skill_id: context.manage.v1
+  skill_name: 上下文管理
+  version: 1.0.0
+  category: core_runtime
+  owner: system
+  maturity: draft
+  description: >
+    装配、裁剪、注入、隔离、刷新当前任务上下文。
+    管理上下文窗口约束，保证技能间上下文边界清晰。
+  goal: >
+    让每个 Skill 在干净、一致的上下文中执行。
+  trigger:
+    type: system
+    always_run: true
+  input_schema:
+    current_context: {type: object, required: true}
+    skill_requirements: {type: object}
+  output_schema:
+    scoped_context: {type: object}
+    injected_memories: {type: array}
+    context_remaining_ms: {type: number}
+  execution:
+    mode: sync
+    timeout_ms: 1000
+  constraints:
+    - 上下文注入必须可追溯
+    - 敏感信息按权限注入
+  evaluation:
+    criteria:
+      - 上下文完整性 >= 95%

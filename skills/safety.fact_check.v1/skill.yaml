@@ -1,0 +1,38 @@
+skill:
+  skill_id: safety.fact_check.v1
+  skill_name: 事实核查
+  version: 1.0.0
+  category: safety
+  owner: system
+  maturity: alpha
+  description: >
+    对输出中的事实主张进行真实性核查，包括数值核查、来源核查和逻辑核查。
+    通过检索权威信息源、对比历史数据、逻辑推理等多种方式验证事实准确性。
+  goal: >
+    减少幻觉断言，保护系统可信度。
+  trigger:
+    type: internal
+    always_run: true
+  input_schema:
+    claims: {type: array, required: true}
+    context: {type: object}
+  output_schema:
+    claim_results:
+      type: array
+      items:
+        type: object
+        properties:
+          claim: {type: string}
+          verified: {type: boolean}
+          confidence: {type: number}
+          source: {type: string}
+          risk: {type: string}
+  execution:
+    mode: sync
+    timeout_ms: 5000
+  constraints:
+    - 事实主张必须标注置信度
+    - 低置信主张必须标注来源
+  evaluation:
+    criteria:
+      - 核查覆盖率 >= 95%

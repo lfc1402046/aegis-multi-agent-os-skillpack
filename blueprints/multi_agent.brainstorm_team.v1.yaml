@@ -1,0 +1,37 @@
+blueprint:
+  blueprint_id: multi_agent.brainstorm_team.v1
+  name: 创意脑暴团队
+  mode: multi_agent
+  collaboration_mode: peer_collaboration
+  description: >
+    适用于创意发散、方案比较、命名、活动策划和概念筛选。
+  roles:
+    - id: ideator_a
+      skills: [task.decompose.v1, output.format.v1]
+    - id: ideator_b
+      skills: [task.decompose.v1, output.format.v1]
+    - id: evaluator
+      skills:
+        - intent.detect.v1
+        - safety.uncertainty_score.v1
+        - agent.vote.decision.v1
+  shared_memory_zones:
+    - ideas
+    - evaluations
+    - final_selection
+  required_skills:
+    - agent.team.compose.v1
+    - agent.task.dispatch.v1
+    - agent.message_bus.v1
+    - agent.vote.decision.v1
+    - agent.conflict.resolve.v1
+    - agent.result.aggregate.v1
+  soul_config:
+    creativity: high
+    rigor: medium
+  safety_policies:
+    - safety.output_review.v1
+  reliability_policies:
+    - reliability.health_check.v1
+  author: Aegis Team
+  version: "1.0.0"

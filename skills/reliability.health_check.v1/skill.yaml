@@ -1,0 +1,34 @@
+skill:
+  skill_id: reliability.health_check.v1
+  skill_name: 健康检查
+  version: 1.0.0
+  category: reliability
+  owner: system
+  maturity: alpha
+  description: >
+    定期或在关键操作前执行 Agent 状态健康检查。
+  goal: >
+    在故障扩大前发现异常。
+  trigger:
+    type: system
+    condition: "periodic or post-execution"
+  input_schema:
+    check_scope: {type: string, enum: [basic, full]}
+  output_schema:
+    health_status: {type: string, enum: [healthy, degraded, critical]}
+    health_report:
+      type: object
+      properties:
+        memory_status: {type: string}
+        skill_status: {type: string}
+        tool_status: {type: string}
+        last_failure: {type: string}
+    recommendations: {type: array}
+  execution:
+    mode: sync
+    timeout_ms: 3000
+  constraints:
+    - 健康检查本身不得引入新故障
+  evaluation:
+    criteria:
+      - 故障检出率 >= 95%

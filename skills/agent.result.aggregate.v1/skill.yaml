@@ -1,0 +1,28 @@
+skill:
+  skill_id: agent.result.aggregate.v1
+  skill_name: Agent结果聚合
+  version: 1.0.0
+  category: multi_agent
+  owner: system
+  maturity: alpha
+  description: >
+    聚合多 Agent 的子任务结果，生成统一结果。
+  goal: >
+    结果无冲突、无丢失、无重复。
+  trigger:
+    type: internal
+    requires: [agent.task.dispatch.v1]
+  input_schema:
+    partial_results: {type: array, required: true}
+  output_schema:
+    aggregated_result: {type: object}
+    conflicts: {type: array}
+    confidence: {type: number}
+  execution:
+    mode: sync
+    timeout_ms: 5000
+  constraints:
+    - 冲突必须标注来源
+  evaluation:
+    criteria:
+      - 聚合完整率 >= 95%

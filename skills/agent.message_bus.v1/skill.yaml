@@ -1,0 +1,36 @@
+skill:
+  skill_id: agent.message_bus.v1
+  skill_name: Agent消息总线
+  version: 1.0.0
+  category: multi_agent
+  owner: system
+  maturity: alpha
+  description: >
+    为多智能体系统提供标准化消息传递、事件广播、状态同步通知和任务信号流转能力。
+  goal: >
+    消息可靠送达、可追踪、可限权、可重放。
+  trigger:
+    type: system
+    always_run: true
+  input_schema:
+    message:
+      type: object
+      required: true
+      properties:
+        from_agent: {type: string}
+        to_agent: {type: string, enum: [single, broadcast, team]}
+        content: {type: object}
+        priority: {type: string, enum: [low, medium, high, critical]}
+  output_schema:
+    message_id: {type: string}
+    delivered: {type: boolean}
+    delivery_status: {type: string}
+  execution:
+    mode: async
+    timeout_ms: 2000
+  constraints:
+    - 消息不可伪造发送方
+    - 消息不可重放攻击
+  evaluation:
+    criteria:
+      - 送达率 >= 99%

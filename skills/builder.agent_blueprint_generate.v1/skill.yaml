@@ -1,0 +1,44 @@
+skill:
+  skill_id: builder.agent_blueprint_generate.v1
+  skill_name: Agent 蓝图生成
+  version: 1.0.0
+  category: builder
+  owner: system
+  maturity: alpha
+  description: >
+    根据结构化需求，生成完整的 Agent Blueprint 配置文件。
+    Blueprint 包含：Agent 模式、技能包、Memory 配置、Soul 配置、治理策略。
+  goal: >
+    将结构化需求转化为可直接安装的 Blueprint 文件。
+  trigger:
+    type: internal
+    requires: [builder.requirement.intake.v1]
+  input_schema:
+    structured_requirements:
+      type: object
+      required: true
+  output_schema:
+    blueprint:
+      type: object
+      properties:
+        blueprint_id: {type: string}
+        agent_mode: {type: string}
+        skills: {type: array, items: {type: string}}
+        soul_config: {type: object}
+        memory_config: {type: object}
+        safety_policies: {type: array}
+        reliability_policies: {type: array}
+  execution:
+    mode: sync
+    timeout_ms: 10000
+  constraints:
+    - Blueprint 必须兼容 runtime_contract
+    - 高风险 Skill 必须有 policy 阻断
+  memory_policy:
+    write_after: true
+    content: "blueprint"
+  evaluation:
+    criteria:
+      - blueprint_id 无冲突
+      - 所有引用 Skill 存在
+      - 依赖引用无断链

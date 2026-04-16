@@ -1,0 +1,32 @@
+skill:
+  skill_id: task.decompose.v1
+  skill_name: 任务拆解
+  version: 1.0.0
+  category: core_runtime
+  owner: system
+  maturity: alpha
+  description: >
+    将复杂目标拆解为有序、可执行的原子任务步骤。
+  goal: >
+    保证任务可路由、可追踪、可回滚。
+  trigger:
+    type: internal
+    requires: [goal.clarify.v1]
+  input_schema:
+    goal: {type: object, required: true}
+  output_schema:
+    task_graph:
+      type: object
+      properties:
+        steps: {type: array, items: {type: object}}
+        dependencies: {type: array}
+        estimated_duration_ms: {type: number}
+  execution:
+    mode: sync
+    timeout_ms: 5000
+  constraints:
+    - 步骤必须是原子操作
+    - 依赖关系无环路
+  evaluation:
+    criteria:
+      - 步骤覆盖率 >= 90%

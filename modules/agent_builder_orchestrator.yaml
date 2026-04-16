@@ -1,0 +1,28 @@
+# Agent Builder Orchestrator Pack
+module_id: agent_builder_orchestrator
+module_name: Agent Builder Orchestrator Pack
+description: >
+  负责完整 Builder 工作流，将用户需求转化为可安装、可运行的 Agent 系统配置。
+  包括：需求采集、蓝图生成、多 Agent 配置、技能包推荐、策略生成。
+owner: system
+maturity: alpha
+skills:
+  - skill_id: builder.requirement.intake.v1
+  - skill_id: builder.agent_blueprint_generate.v1
+  - skill_id: builder.multi_agent_config.v1
+  - skill_id: builder.skill_pack_recommend.v1
+  - skill_id: builder.policy_generate.v1
+dependencies:
+  - soul_configuration_pack
+  - core_agent_runtime_pack
+  - memory_knowledge_pack
+  - safety_reliability_pack
+  - execution_tools_pack
+  - multi_agent_collaboration_pack
+  - evolution_governance_pack
+provides:
+  - Requirement Intake
+  - Agent Blueprint Generation
+  - Multi-Agent Config
+  - Skill Pack Recommendation
+  - Policy Generation

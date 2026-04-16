@@ -1,0 +1,28 @@
+skill:
+  skill_id: agent.task.dispatch.v1
+  skill_name: Agent任务分发
+  version: 1.0.0
+  category: multi_agent
+  owner: system
+  maturity: alpha
+  description: >
+    将复杂任务拆分后的子任务，准确分发到最合适的 Agent。
+    根据 Agent 的角色、能力、当前负载和任务要求进行智能路由。
+  goal: >
+    任务分发准确，无遗漏，无重复。
+  trigger:
+    type: internal
+  input_schema:
+    task: {type: object, required: true}
+    available_agents: {type: array}
+  output_schema:
+    dispatched_agent: {type: string}
+    dispatch_confidence: {type: number}
+  execution:
+    mode: sync
+    timeout_ms: 3000
+  constraints:
+    - 任务分发必须可追踪
+  evaluation:
+    criteria:
+      - 分发准确率 >= 90%

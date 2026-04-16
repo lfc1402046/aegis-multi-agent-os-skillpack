@@ -1,0 +1,45 @@
+blueprint:
+  blueprint_id: multi_agent.research_team.v1
+  name: 研究团队
+  mode: multi_agent
+  collaboration_mode: pipeline
+  description: >
+    适用于复杂调研：信息搜集、事实核查、分析归纳和结构化报告输出。
+  roles:
+    - id: planner
+      skill: builder.requirement.intake.v1
+    - id: researcher
+      skills:
+        - tool.search.web.v1
+        - safety.fact_check.v1
+    - id: analyst
+      skills:
+        - task.decompose.v1
+        - safety.uncertainty_score.v1
+    - id: writer
+      skills:
+        - tool.document.create.v1
+        - output.format.v1
+  shared_memory_zones:
+    - knowledge_base
+    - task_state
+    - conclusions
+  required_skills:
+    - agent.team.compose.v1
+    - agent.task.dispatch.v1
+    - agent.pipeline.control.v1
+    - agent.message_bus.v1
+    - agent.shared_memory.v1
+    - agent.result.aggregate.v1
+    - memory.sync.shared.v1
+    - reliability.health_check.v1
+  safety_policies:
+    - safety.fact_check.v1
+    - safety.hallucination_guard.v1
+    - safety.output_review.v1
+  reliability_policies:
+    - reliability.health_check.v1
+    - reliability.auto_recovery.v1
+    - reliability.rollback.v1
+  author: Aegis Team
+  version: "1.0.0"

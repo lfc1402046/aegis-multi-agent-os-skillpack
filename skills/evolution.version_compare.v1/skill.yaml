@@ -1,0 +1,33 @@
+skill:
+  skill_id: evolution.version_compare.v1
+  skill_name: 版本比较
+  version: 1.0.0
+  category: evolution
+  owner: system
+  maturity: alpha
+  description: >
+    比较两个 Skill 或 Blueprint 版本的功能差异、风险变化和性能变化。
+  goal: >
+    为升级决策提供可解释的对比报告。
+  trigger:
+    type: user
+  input_schema:
+    version_a: {type: string, required: true}
+    version_b: {type: string, required: true}
+    comparison_type: {type: string, enum: [skill, blueprint, module]}
+  output_schema:
+    comparison_report:
+      type: object
+      added: {type: array}
+      removed: {type: array}
+      modified: {type: array}
+      risk_delta: {type: string}
+      performance_delta: {type: object}
+  execution:
+    mode: sync
+    timeout_ms: 5000
+  constraints:
+    - 对比必须有客观数据支撑
+  evaluation:
+    criteria:
+      - 对比覆盖率 >= 95%

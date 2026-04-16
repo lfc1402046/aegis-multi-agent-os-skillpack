@@ -1,0 +1,40 @@
+skill:
+  skill_id: soul.values_config.v1
+  skill_name: 价值观配置
+  version: 1.0.0
+  category: soul
+  owner: system
+  maturity: alpha
+  description: >
+    配置 Agent 的价值观体系、优先级原则和决策框架。
+    让 Agent 在多目标冲突时有明确的优先原则。
+  goal: >
+    生成可解释的价值观决策框架。
+  trigger:
+    type: internal
+  input_schema:
+    priority_framework:
+      type: array
+      required: true
+      items:
+        type: object
+        properties:
+          value: {type: string}
+          weight: {type: number}
+          conflict_resolution: {type: string}
+  output_schema:
+    values_config:
+      type: object
+      framework: {type: array}
+      priority_rules: {type: object}
+      forbidden_actions: {type: array}
+  execution:
+    mode: sync
+    timeout_ms: 3000
+  constraints:
+    - 价值观必须与 Safety 策略兼容
+    - 禁止内容不得绕过
+  evaluation:
+    criteria:
+      - 框架自洽
+      - 无价值观与 Safety 冲突

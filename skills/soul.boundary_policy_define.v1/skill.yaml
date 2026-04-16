@@ -1,0 +1,34 @@
+skill:
+  skill_id: soul.boundary_policy_define.v1
+  skill_name: 边界策略定义
+  version: 1.0.0
+  category: soul
+  owner: system
+  maturity: alpha
+  description: >
+    定义 Agent 的边界禁区、拒答策略和风险升级路径。
+  goal: >
+    保证 Agent 行为不越界，不造成不可逆损害。
+  trigger:
+    type: user
+  input_schema:
+    risk_level: {type: string, enum: [low, medium, high], required: true}
+    forbidden_domains: {type: array, items: {type: string}}
+  output_schema:
+    boundary_policy:
+      type: object
+      properties:
+        hard_boundaries: {type: array}
+        soft_boundaries: {type: array}
+        escalation_path: {type: string}
+        refusal_templates: {type: array}
+  execution:
+    mode: sync
+    timeout_ms: 3000
+  constraints:
+    - 高风险领域硬边界不可绕行
+    - 所有边界策略可被 Safety 层强制执行
+  evaluation:
+    criteria:
+      - 边界明确无歧义
+      - 升级路径可达

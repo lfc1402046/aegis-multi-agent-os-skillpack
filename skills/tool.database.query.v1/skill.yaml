@@ -1,0 +1,33 @@
+skill:
+  skill_id: tool.database.query.v1
+  skill_name: 数据库查询
+  version: 1.0.0
+  category: tool
+  owner: system
+  maturity: alpha
+  description: >
+    对授权数据库执行只读查询，支持参数化防注入。
+    所有查询必须可审计，不允许越权访问。
+  goal: >
+    查询结果准确，无越权访问。
+  trigger:
+    type: internal
+  input_schema:
+    query: {type: string, required: true}
+    database_id: {type: string, required: true}
+  output_schema:
+    results: {type: array}
+    row_count: {type: integer}
+    query_time_ms: {type: number}
+  execution:
+    mode: sync
+    timeout_ms: 10000
+  constraints:
+    - 只允许只读查询
+    - 查询必须可审计
+    - 必须参数化防注入
+  permissions:
+    - database.read
+  evaluation:
+    criteria:
+      - 查询成功率 >= 95%

@@ -1,0 +1,36 @@
+skill:
+  skill_id: builder.policy_generate.v1
+  skill_name: 策略生成
+  version: 1.0.0
+  category: builder
+  owner: system
+  maturity: alpha
+  description: >
+    为 Agent 生成 Safety 和 Reliability 策略束（Policy Bundle），
+    包括输入过滤、输出审查、恢复策略和回滚规则。
+  goal: >
+    配套 Blueprint 生成完整的治理策略。
+  trigger:
+    type: internal
+    requires: [builder.agent_blueprint_generate.v1]
+  input_schema:
+    agent_profile: {type: object, required: true}
+    risk_level: {type: string, enum: [low, medium, high]}
+  output_schema:
+    policy_bundle:
+      type: object
+      properties:
+        safety_policies: {type: array}
+        reliability_policies: {type: array}
+        rollback_snapshot: {type: string}
+        emergency_contacts: {type: array}
+  execution:
+    mode: sync
+    timeout_ms: 6000
+  constraints:
+    - 高风险 Agent 必须有 rollback 策略
+    - Safety 默认开启，不得关闭
+  evaluation:
+    criteria:
+      - 无 policy 冲突
+      - Rollback 目标版本明确

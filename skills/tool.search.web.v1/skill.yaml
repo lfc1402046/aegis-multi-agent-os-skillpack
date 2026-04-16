@@ -1,0 +1,42 @@
+skill:
+  skill_id: tool.search.web.v1
+  skill_name: 网页搜索
+  version: 1.0.0
+  category: tool
+  owner: system
+  maturity: alpha
+  description: >
+    执行网页搜索，返回结构化搜索结果。
+    注意：不得伪造搜索/API/数据库返回，不得虚构工具执行成功。
+  goal: >
+    提供可验证的搜索结果。
+  trigger:
+    type: internal
+  input_schema:
+    query: {type: string, required: true}
+    top_k: {type: integer, default: 5}
+    source_filter: {type: array, items: {type: string}}
+  output_schema:
+    results:
+      type: array
+      items:
+        type: object
+        properties:
+          title: {type: string}
+          url: {type: string}
+          snippet: {type: string}
+          source: {type: string}
+    search_metadata:
+      type: object
+      query_time_ms: {type: number}
+  execution:
+    mode: sync
+    timeout_ms: 5000
+  constraints:
+    - 结果必须标注来源
+    - 搜索词必须经过 security.input_sanitize.v1 过滤
+  permissions:
+    - network.access
+  evaluation:
+    criteria:
+      - 结果可验证率 >= 90%

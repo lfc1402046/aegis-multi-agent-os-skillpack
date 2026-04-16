@@ -1,0 +1,33 @@
+skill:
+  skill_id: evolution.weekly_assess.v1
+  skill_name: 周评估
+  version: 1.0.0
+  category: evolution
+  owner: system
+  maturity: alpha
+  description: >
+    每周汇总用户反馈、系统日志和性能指标，生成结构化的周评估报告。
+    报告包含本周关键指标、识别出的主要问题、Top 改进建议。
+  goal: >
+    为优化决策提供周期性数据支撑。
+  trigger:
+    type: system
+    condition: "weekly"
+  input_schema:
+    week_range: {type: object, required: true}
+  output_schema:
+    weekly_report:
+      type: object
+      metrics: {type: object}
+      top_improvements: {type: array}
+      identified_issues: {type: array}
+      recommendations: {type: array}
+  execution:
+    mode: sync
+    timeout_ms: 10000
+  constraints:
+    - 评估必须基于客观数据
+    - 与 Reliability 联动
+  evaluation:
+    criteria:
+      - 报告完整率 100%

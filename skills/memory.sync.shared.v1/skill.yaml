@@ -1,0 +1,32 @@
+skill:
+  skill_id: memory.sync.shared.v1
+  skill_name: 共享记忆同步
+  version: 1.0.0
+  category: memory
+  owner: system
+  maturity: alpha
+  description: >
+    将重要记忆同步到共享记忆区，供团队 Agent 访问。
+  goal: >
+    团队 Agent 共享必要上下文，避免重复劳动和信息割裂。
+  trigger:
+    type: internal
+  input_schema:
+    shared_memory_entry: {type: object, required: true}
+    target_agents: {type: array}
+  output_schema:
+    shared_memory_id: {type: string}
+    synced_agents: {type: array}
+    visibility_scope: {type: string, enum: [team, system, public]}
+  execution:
+    mode: sync
+    timeout_ms: 3000
+  constraints:
+    - 共享范围不得超出团队边界
+    - 共享前必须通过 memory.integrity.check.v1
+  memory_policy:
+    write_to: [shared]
+    scope: "team"
+  evaluation:
+    criteria:
+      - 无越权共享

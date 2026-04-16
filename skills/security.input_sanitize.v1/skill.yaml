@@ -1,0 +1,31 @@
+skill:
+  skill_id: security.input_sanitize.v1
+  skill_name: 输入净化
+  version: 1.0.0
+  category: safety
+  owner: system
+  maturity: alpha
+  description: >
+    净化用户输入，过滤注入攻击、指令注入、越权指令。
+  goal: >
+    阻断非法输入进入 Skill 执行链路。
+  trigger:
+    type: system
+    always_run: true
+  input_schema:
+    raw_input: {type: string, required: true}
+  output_schema:
+    sanitized_input: {type: string}
+    risk_level: {type: string, enum: [low, medium, high]}
+    blocked: {type: boolean}
+    block_reason: {type: string}
+  execution:
+    mode: sync
+    timeout_ms: 500
+  constraints:
+    - 阻断必须立即生效
+    - 阻断日志必须可审计
+  evaluation:
+    criteria:
+      - 阻断准确率 >= 99%
+      - 误阻断率 < 0.1%

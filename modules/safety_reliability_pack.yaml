@@ -1,0 +1,31 @@
+# Safety & Reliability Pack
+module_id: safety_reliability_pack
+module_name: Safety & Reliability Pack
+description: >
+  负责输入净化、事实核查、不确定性评估、幻觉防护、输出审查，
+  健康检查、自动恢复与回滚。
+owner: system
+maturity: alpha
+# 注意：目录层面拆分 safety 与 reliability
+sub_modules:
+  safety:
+    - safety.fact_check.v1
+    - safety.uncertainty_score.v1
+    - safety.hallucination_guard.v1
+    - safety.output_review.v1
+    - security.input_sanitize.v1
+  reliability:
+    - reliability.health_check.v1
+    - reliability.auto_recovery.v1
+    - reliability.rollback.v1
+dependencies:
+  - memory_knowledge_pack
+provides:
+  - Input Sanitization
+  - Fact Check
+  - Uncertainty Score
+  - Hallucination Guard
+  - Output Review
+  - Health Check
+  - Auto Recovery
+  - System Rollback

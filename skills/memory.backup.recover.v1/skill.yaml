@@ -1,0 +1,33 @@
+skill:
+  skill_id: memory.backup.recover.v1
+  skill_name: 记忆备份恢复
+  version: 1.0.0
+  category: memory
+  owner: system
+  maturity: alpha
+  description: >
+    对短期、中期、长期及共享记忆进行快照备份与故障恢复。
+  goal: >
+    在记忆损坏、误删除、写入污染或迁移失败时恢复关键记忆资产。
+  trigger:
+    type: user
+  input_schema:
+    operation: {type: string, enum: [backup, restore, migrate], required: true}
+    scope: {type: string, enum: [short_term, mid_term, long_term, shared, all]}
+    snapshot_id: {type: string}
+  output_schema:
+    snapshot_id: {type: string}
+    status: {type: string, enum: [success, partial, failed]}
+    recovered_entries: {type: array}
+  execution:
+    mode: sync
+    timeout_ms: 10000
+  constraints:
+    - 备份覆盖前先备份
+    - 恢复操作必须可审计
+  memory_policy:
+    read_from: [short_term, mid_term, long_term, shared]
+    write_to: [short_term, mid_term, long_term, shared]
+  evaluation:
+    criteria:
+      - 恢复后一致率 >= 99%

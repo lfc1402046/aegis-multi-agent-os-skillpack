@@ -1,0 +1,35 @@
+blueprint:
+  blueprint_id: single_agent.learning_tutor.v1
+  name: 学习导师
+  mode: single_agent
+  description: >
+    适用于陪伴式学习、知识讲解、提问训练、学习路径规划和复习。
+  features:
+    - 解释详细
+    - 陪伴感较强
+    - 长期记录学习进度
+  required_skills:
+    - intent.detect.v1
+    - goal.clarify.v1
+    - task.decompose.v1
+    - memory.retrieve.v1
+    - memory.write.v1
+    - memory.sync.shared.v1
+    - safety.output_review.v1
+    - evolution.prompt_optimize.v1
+  soul_config:
+    tone: warm
+    length: detailed
+    empathy: high
+    proactivity: high
+  memory_config:
+    default_scope: long_term
+    retention_policy: high
+  safety_policies:
+    - safety.fact_check.v1
+    - safety.hallucination_guard.v1
+  reliability_policies:
+    - reliability.health_check.v1
+    - reliability.auto_recovery.v1
+  author: Aegis Team
+  version: "1.0.0"

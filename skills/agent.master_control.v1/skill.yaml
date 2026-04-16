@@ -1,0 +1,30 @@
+skill:
+  skill_id: agent.master_control.v1
+  skill_name: 主控Agent控制
+  version: 1.0.0
+  category: multi_agent
+  owner: system
+  maturity: draft
+  description: >
+    为中心指挥型多智能体系统提供主控Agent的总控能力，
+    包括任务规划、角色调度、结果汇总触发、异常升级和人机确认协调。
+  goal: >
+    让一个主控Agent稳定管理整个团队的执行节奏与决策路径。
+  trigger:
+    type: internal
+  input_schema:
+    team_state: {type: object, required: true}
+    command: {type: string, enum: [plan, dispatch, summarize, escalate, pause, resume]}
+  output_schema:
+    command_status: {type: string}
+    team_state_update: {type: object}
+    escalation_required: {type: boolean}
+  execution:
+    mode: sync
+    timeout_ms: 5000
+  constraints:
+    - 主控命令必须可审计
+    - 升级路径必须可达
+  evaluation:
+    criteria:
+      - 命令执行率 >= 95%

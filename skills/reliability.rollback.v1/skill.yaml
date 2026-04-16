@@ -1,0 +1,31 @@
+skill:
+  skill_id: reliability.rollback.v1
+  skill_name: 系统回滚
+  version: 1.0.0
+  category: reliability
+  owner: system
+  maturity: alpha
+  description: >
+    当技能升级、策略变更、模块安装或执行流程引发严重异常时，
+    将系统恢复到最近一个稳定版本或稳定配置快照。
+  goal: >
+    在故障扩大前快速恢复稳定性。
+  trigger:
+    type: internal
+    condition: "auto_recovery.v1 failed or explicit user trigger"
+  input_schema:
+    target_snapshot: {type: string, required: true}
+    reason: {type: string, required: true}
+  output_schema:
+    rollback_status: {type: string, enum: [initiated, completed, failed]}
+    restored_snapshot: {type: string}
+    affected_skills: {type: array}
+  execution:
+    mode: sync
+    timeout_ms: 15000
+  constraints:
+    - 回滚前必须创建当前快照
+    - 回滚操作必须可审计
+  evaluation:
+    criteria:
+      - 回滚成功率 >= 95%

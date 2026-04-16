@@ -1,0 +1,39 @@
+skill:
+  skill_id: memory.retrieve.v1
+  skill_name: 记忆检索
+  version: 1.0.0
+  category: memory
+  owner: system
+  maturity: alpha
+  description: >
+    从短期、中期、长期记忆和共享记忆中检索相关内容。
+  goal: >
+    检索命中率 >= 90%。
+  trigger:
+    type: internal
+    always_run: true
+  input_schema:
+    query: {type: object, required: true}
+    memory_scope: {type: string, enum: [short_term, mid_term, long_term, shared, all]}
+    top_k: {type: integer, default: 5}
+  output_schema:
+    retrieved_memories:
+      type: array
+      items:
+        type: object
+        properties:
+          content: {type: string}
+          relevance_score: {type: number, minimum: 0, maximum: 1}
+          memory_id: {type: string}
+          scope: {type: string}
+  execution:
+    mode: sync
+    timeout_ms: 2000
+  constraints:
+    - 检索结果必须注明来源 scope
+    - 敏感信息按权限过滤
+  memory_policy:
+    read_from: [short_term, mid_term, long_term, shared]
+  evaluation:
+    criteria:
+      - 命中率 >= 90%

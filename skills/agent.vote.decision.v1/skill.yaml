@@ -1,0 +1,29 @@
+skill:
+  skill_id: agent.vote.decision.v1
+  skill_name: Agent投票决策
+  version: 1.0.0
+  category: multi_agent
+  owner: system
+  maturity: alpha
+  description: >
+    在多个 Agent 产生不同方案时，通过投票或加权投票机制形成团队决策。
+  goal: >
+    为平等协作型团队提供可解释的集体决策机制。
+  trigger:
+    type: internal
+  input_schema:
+    proposals: {type: array, required: true}
+    vote_weights: {type: object}
+  output_schema:
+    voted_decision: {type: object}
+    vote_summary: {type: object}
+    reasoning: {type: string}
+  execution:
+    mode: sync
+    timeout_ms: 3000
+  constraints:
+    - 投票必须可验证
+    - 权重必须透明
+  evaluation:
+    criteria:
+      - 投票覆盖率 100%

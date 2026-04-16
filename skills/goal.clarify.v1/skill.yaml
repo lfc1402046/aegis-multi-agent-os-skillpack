@@ -1,0 +1,31 @@
+skill:
+  skill_id: goal.clarify.v1
+  skill_name: 目标澄清
+  version: 1.0.0
+  category: core_runtime
+  owner: system
+  maturity: alpha
+  description: >
+    当意图不明确时，通过提问澄清用户真实目标。
+  goal: >
+    在执行前确保目标无歧义。
+  trigger:
+    type: internal
+    condition: intent.confidence < 0.6
+  input_schema:
+    ambiguous_input: {type: object, required: true}
+    intent_label: {type: string}
+  output_schema:
+    clarification_questions:
+      type: array
+      items: {type: string}
+    clarified_goal: {type: object}
+  execution:
+    mode: sync
+    timeout_ms: 3000
+  constraints:
+    - 最多 3 个追问
+    - 不得强制假设用户意图
+  evaluation:
+    criteria:
+      - 澄清问题相关性 >= 80%

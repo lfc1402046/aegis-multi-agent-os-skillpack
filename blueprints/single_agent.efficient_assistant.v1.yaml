@@ -1,0 +1,35 @@
+blueprint:
+  blueprint_id: single_agent.efficient_assistant.v1
+  name: 高效个人助手
+  mode: single_agent
+  description: >
+    适用于日常问答、任务提醒、信息整理、偏好记忆和轻量执行。
+  features:
+    - 效率优先
+    - 简洁输出
+    - 适度主动
+  required_skills:
+    - intent.detect.v1
+    - goal.clarify.v1
+    - task.decompose.v1
+    - skill.route.v1
+    - memory.retrieve.v1
+    - memory.write.v1
+    - output.format.v1
+    - safety.output_review.v1
+  soul_config:
+    tone: neutral
+    length: brief_to_medium
+    proactivity: medium
+  memory_config:
+    default_scope: short_term
+    retention_policy: medium
+  safety_policies:
+    - safety.fact_check.v1
+    - safety.hallucination_guard.v1
+    - security.input_sanitize.v1
+  reliability_policies:
+    - reliability.health_check.v1
+    - reliability.auto_recovery.v1
+  author: Aegis Team
+  version: "1.0.0"

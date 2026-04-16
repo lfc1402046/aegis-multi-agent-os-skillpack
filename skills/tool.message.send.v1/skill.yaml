@@ -1,0 +1,34 @@
+skill:
+  skill_id: tool.message.send.v1
+  skill_name: 消息发送
+  version: 1.0.0
+  category: tool
+  owner: system
+  maturity: alpha
+  description: >
+    通过配置好的消息渠道（Email、Discord、Telegram 等）发送消息。
+    支持优先级控制和发送状态追踪。
+  goal: >
+    在用户授权范围内可靠发送消息。
+  trigger:
+    type: user
+  input_schema:
+    channel: {type: string, required: true}
+    recipient: {type: string, required: true}
+    content: {type: string, required: true}
+    priority: {type: string, enum: [low, medium, high]}
+  output_schema:
+    message_id: {type: string}
+    delivery_status: {type: string, enum: [sent, pending, failed]}
+    sent_at: {type: string, format: timestamp}
+  execution:
+    mode: async
+    timeout_ms: 10000
+  constraints:
+    - 发送前必须用户确认
+    - 高风险渠道必须可撤回
+  permissions:
+    - message.send
+  evaluation:
+    criteria:
+      - 发送成功率 >= 95%

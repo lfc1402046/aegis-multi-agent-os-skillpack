@@ -1,0 +1,44 @@
+blueprint:
+  blueprint_id: multi_agent.daily_ops_team.v1
+  name: 日常执行团队
+  mode: multi_agent
+  collaboration_mode: central_controller
+  description: >
+    适用于日程安排、通知提醒、资料整理、任务推进与状态汇总。
+  roles:
+    - id: master
+      skills:
+        - agent.master_control.v1
+        - task.plan.v1
+    - id: scheduler
+      skills:
+        - tool.calendar.manage.v1
+        - memory.retrieve.v1
+    - id: executor
+      skills:
+        - tool.message.send.v1
+        - tool.document.create.v1
+        - memory.write.v1
+  shared_memory_zones:
+    - schedule
+    - tasks
+    - status
+  required_skills:
+    - agent.team.compose.v1
+    - agent.master_control.v1
+    - agent.task.dispatch.v1
+    - agent.message_bus.v1
+    - tool.calendar.manage.v1
+    - tool.message.send.v1
+    - memory.sync.shared.v1
+    - reliability.health_check.v1
+    - reliability.auto_recovery.v1
+  safety_policies:
+    - security.input_sanitize.v1
+    - safety.output_review.v1
+  reliability_policies:
+    - reliability.health_check.v1
+    - reliability.auto_recovery.v1
+    - reliability.rollback.v1
+  author: Aegis Team
+  version: "1.0.0"

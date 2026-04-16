@@ -1,0 +1,33 @@
+skill:
+  skill_id: tool.calendar.manage.v1
+  skill_name: 日历管理
+  version: 1.0.0
+  category: tool
+  owner: system
+  maturity: alpha
+  description: >
+    创建、查询、修改日历事件，支持冲突检测和提醒设置。
+    所有操作需用户确认后方可执行。
+  goal: >
+    日历操作准确，无冲突。
+  trigger:
+    type: user
+  input_schema:
+    operation: {type: string, enum: [create, query, update, delete], required: true}
+    event: {type: object}
+    query_range: {type: object}
+  output_schema:
+    event_id: {type: string}
+    status: {type: string}
+    conflicts: {type: array}
+  execution:
+    mode: sync
+    timeout_ms: 5000
+  constraints:
+    - 操作前必须用户确认
+    - 不得删除他人日历事件
+  permissions:
+    - calendar.write
+  evaluation:
+    criteria:
+      - 冲突检测率 >= 95%

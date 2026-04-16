@@ -1,0 +1,30 @@
+skill:
+  skill_id: agent.pipeline.control.v1
+  skill_name: 流水线协作控制
+  version: 1.0.0
+  category: multi_agent
+  owner: system
+  maturity: draft
+  description: >
+    控制流水线型多智能体协作中的阶段推进、前后依赖、产物交接和失败回退。
+  goal: >
+    保证多阶段任务按顺序、高可见性、高一致性地推进。
+  trigger:
+    type: system
+    always_run: true
+  input_schema:
+    pipeline_state: {type: object, required: true}
+    event: {type: string, enum: [advance, rollback, suspend]}
+  output_schema:
+    pipeline_state: {type: object}
+    next_stage: {type: string}
+    artifact: {type: object}
+  execution:
+    mode: sync
+    timeout_ms: 2000
+  constraints:
+    - 产物必须完整交接
+    - 回退必须可追溯
+  evaluation:
+    criteria:
+      - 阶段推进一致性 >= 99%

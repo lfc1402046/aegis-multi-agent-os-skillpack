@@ -1,0 +1,36 @@
+skill:
+  skill_id: soul.communication_style.v1
+  skill_name: 沟通风格配置
+  version: 1.0.0
+  category: soul
+  owner: system
+  maturity: alpha
+  description: >
+    定义 Agent 的称呼方式、回复长度、语气、解释深度等沟通风格维度，
+    让不同 Blueprint 拥有不同的沟通风格，提升用户体验和交互效率。
+  goal: >
+    让不同 Blueprint 拥有不同的沟通风格。
+  trigger:
+    type: internal
+  input_schema:
+    style_requirements:
+      type: object
+      properties:
+        tone: {type: string, enum: [formal, casual, warm, neutral]}
+        length: {type: string, enum: [brief, medium, detailed]}
+        explanation_depth: {type: number, minimum: 1, maximum: 10}
+        first_person: {type: string, enum: [我, 我是, we, none]}
+  output_schema:
+    style_config:
+      type: object
+      rules: {type: object}
+      templates: {type: array}
+  execution:
+    mode: sync
+    timeout_ms: 2000
+  constraints:
+    - 风格配置必须与 Soul 层其他配置兼容
+    - 不得产生误导性表达
+  evaluation:
+    criteria:
+      - 配置在 Blueprint 中生效

@@ -1,0 +1,31 @@
+skill:
+  skill_id: evolution.monthly_report.v1
+  skill_name: 月度报告
+  version: 1.0.0
+  category: evolution
+  owner: system
+  maturity: alpha
+  description: >
+    每月汇总周评估报告，生成月度系统进化报告。
+  goal: >
+    为重大优化决策提供长期趋势数据。
+  trigger:
+    type: system
+    condition: "monthly"
+  input_schema:
+    month: {type: string, required: true}
+  output_schema:
+    monthly_report:
+      type: object
+      trends: {type: object}
+      optimization_effectiveness: {type: array}
+      next_month_priorities: {type: array}
+  execution:
+    mode: sync
+    timeout_ms: 15000
+  constraints:
+    - 趋势分析必须有对比数据
+    - 必须与 safety 策略联动
+  evaluation:
+    criteria:
+      - 报告完整率 100%

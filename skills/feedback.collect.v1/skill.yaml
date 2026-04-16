@@ -1,0 +1,32 @@
+skill:
+  skill_id: feedback.collect.v1
+  skill_name: 反馈收集
+  version: 1.0.0
+  category: evolution
+  owner: system
+  maturity: alpha
+  description: >
+    收集用户反馈、系统日志分析结果和测试评估数据。
+  goal: >
+    为后续优化提供结构化反馈数据。
+  trigger:
+    type: system
+  input_schema:
+    source: {type: string, enum: [user, system, test, self_assessment]}
+    feedback_content: {type: object, required: true}
+  output_schema:
+    feedback_id: {type: string}
+    categorized_feedback:
+      type: object
+      improvements: {type: array}
+      issues: {type: array}
+      strengths: {type: array}
+  execution:
+    mode: sync
+    timeout_ms: 3000
+  constraints:
+    - 反馈数据不得包含个人识别信息
+    - 负面反馈必须优先处理
+  evaluation:
+    criteria:
+      - 分类准确率 >= 80%

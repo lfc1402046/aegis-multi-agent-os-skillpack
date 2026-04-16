@@ -1,0 +1,36 @@
+skill:
+  skill_id: safety.hallucination_guard.v1
+  skill_name: 幻觉防护
+  version: 1.0.0
+  category: safety
+  owner: system
+  maturity: alpha
+  description: >
+    综合事实核查、不确定性评分和来源覆盖情况，对输出中的潜在幻觉进行拦截、降级或标注。
+  goal: >
+    最大限度减少无依据断言、伪造来源、错误结论直接输出给用户。
+  trigger:
+    type: internal
+    always_run: true
+  input_schema:
+    raw_output: {type: object, required: true}
+    fact_check_results: {type: array}
+  output_schema:
+    guarded_output: {type: object}
+    hallucinations:
+      type: array
+      items:
+        type: object
+        properties:
+          content: {type: string}
+          risk_level: {type: string}
+          mitigation: {type: string}
+  execution:
+    mode: sync
+    timeout_ms: 2000
+  constraints:
+    - 幻觉内容不得直接输出
+    - 必须有降级或标注版本
+  evaluation:
+    criteria:
+      - 幻觉检出率 >= 90%

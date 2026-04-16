@@ -1,0 +1,37 @@
+skill:
+  skill_id: safety.uncertainty_score.v1
+  skill_name: 不确定性评估
+  version: 1.0.0
+  category: safety
+  owner: system
+  maturity: alpha
+  description: >
+    对当前推理结果、事实主张、方案建议和回答完整性进行不确定性打分，
+    综合分析事实依据充分性、逻辑严密性和回答完整性，
+    为输出审查和高风险任务升级机制提供置信依据。
+  goal: >
+    为输出审查和高风险任务升级机制提供置信依据。
+  trigger:
+    type: internal
+    always_run: true
+  input_schema:
+    reasoning_result: {type: object, required: true}
+  output_schema:
+    uncertainty_score: {type: number, minimum: 0, maximum: 1}
+    reasoning_strengths: {type: array}
+    reasoning_weaknesses: {type: array}
+    escalation_required: {type: boolean}
+    score_breakdown:
+      type: object
+      properties:
+        fact_uncertainty: {type: number}
+        logic_uncertainty: {type: number}
+        completeness: {type: number}
+  execution:
+    mode: sync
+    timeout_ms: 3000
+  constraints:
+    - 打分必须透明可解释
+  evaluation:
+    criteria:
+      - 打分透明可解释

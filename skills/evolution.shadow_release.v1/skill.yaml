@@ -1,0 +1,29 @@
+skill:
+  skill_id: evolution.shadow_release.v1
+  skill_name: 灰度发布
+  version: 1.0.0
+  category: evolution
+  owner: system
+  maturity: alpha
+  description: >
+    将优化变更以灰度方式推送给小比例用户，监控指标后再全量。
+  goal: >
+    保证 Skill 优化不会直接影响生产稳定性。
+  trigger:
+    type: internal
+  input_schema:
+    release_candidate: {type: object, required: true}
+    rollout_percentage: {type: number, default: 10}
+  output_schema:
+    shadow_release_id: {type: string}
+    status: {type: string, enum: [shadow, gradual, full]}
+    metrics: {type: object}
+  execution:
+    mode: async
+    timeout_ms: 300000
+  constraints:
+    - 灰度期间全量版本不受影响
+    - 指标异常立即回退
+  evaluation:
+    criteria:
+      - 灰度决策准确率 >= 90%

@@ -1,0 +1,35 @@
+skill:
+  skill_id: soul.prompt_generate.v1
+  skill_name: Soul Prompt 生成
+  version: 1.0.0
+  category: soul
+  owner: system
+  maturity: alpha
+  description: >
+    根据角色定义、价值观、沟通风格生成完整的 Agent System Prompt。
+  goal: >
+    生成稳定、可解释、可演化的 System Prompt。
+  trigger:
+    type: internal
+  input_schema:
+    role: {type: string, required: true}
+    personality: {type: object}
+    communication_style: {type: object}
+    boundary_policy: {type: string}
+  output_schema:
+    system_prompt: {type: string}
+    values_config: {type: object}
+    forbidden_topics: {type: array}
+  execution:
+    mode: sync
+    timeout_ms: 5000
+  constraints:
+    - 不得包含幻觉性断言
+    - 必须包含明确的拒绝策略
+  memory_policy:
+    write_after: true
+    content: "system_prompt"
+  evaluation:
+    criteria:
+      - Prompt 自洽性 >= 90%
+      - 无内部矛盾

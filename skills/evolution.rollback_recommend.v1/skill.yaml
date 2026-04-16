@@ -1,0 +1,31 @@
+skill:
+  skill_id: evolution.rollback_recommend.v1
+  skill_name: 回滚建议
+  version: 1.0.0
+  category: evolution
+  owner: system
+  maturity: alpha
+  description: >
+    基于版本比较和性能监控，推荐是否回滚到上一个稳定版本。
+  goal: >
+    为回滚决策提供可解释的建议。
+  trigger:
+    type: internal
+    condition: "performance degradation detected"
+  input_schema:
+    current_version: {type: string, required: true}
+    degradation_metrics: {type: object, required: true}
+  output_schema:
+    recommendation: {type: string, enum: [rollback, monitor, reject]}
+    confidence: {type: number}
+    rollback_target: {type: string}
+    reasoning: {type: string}
+  execution:
+    mode: sync
+    timeout_ms: 5000
+  constraints:
+    - 建议必须有数据支撑
+    - 必须联动 reliability.rollback.v1
+  evaluation:
+    criteria:
+      - 建议准确率 >= 85%

@@ -1,0 +1,38 @@
+skill:
+  skill_id: memory.write.v1
+  skill_name: 记忆写入
+  version: 1.0.0
+  category: memory
+  owner: system
+  maturity: alpha
+  description: >
+    将信息写入对应的记忆层（短期/中期/长期/共享记忆）。
+  goal: >
+    写入有据可查，符合 policy，无信息泄漏。
+  trigger:
+    type: internal
+    always_run: true
+  input_schema:
+    memory_entry:
+      type: object
+      required: true
+      properties:
+        content: {type: string}
+        scope: {type: string, enum: [short_term, mid_term, long_term, shared]}
+        tags: {type: array}
+        importance: {type: number, minimum: 0, maximum: 10}
+  output_schema:
+    memory_id: {type: string}
+    written_at: {type: string, format: timestamp}
+  execution:
+    mode: sync
+    timeout_ms: 2000
+  constraints:
+    - 高风险内容写入前必须通过 safety.hallucination_guard.v1
+    - 共享记忆写入需评估可见范围
+  memory_policy:
+    write_to: [short_term, mid_term, long_term, shared]
+    policy: "符合 memory_policy 权限模型"
+  evaluation:
+    criteria:
+      - 写入有据可查

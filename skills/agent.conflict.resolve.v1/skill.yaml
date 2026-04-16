@@ -1,0 +1,30 @@
+skill:
+  skill_id: agent.conflict.resolve.v1
+  skill_name: Agent冲突解决
+  version: 1.0.0
+  category: multi_agent
+  owner: system
+  maturity: alpha
+  description: >
+    解决多 Agent 之间的结果冲突，生成可解释的冲突解决方案。
+    当多个 Agent 的子任务结果出现冲突时，通过分析冲突来源、
+    评估各方案优劣、制定取舍规则，最终给出有据可查的解决方案。
+  goal: >
+    生成可解释的冲突解决方案。
+  trigger:
+    type: internal
+    condition: "result_aggregate.v1 发现冲突"
+  input_schema:
+    conflict: {type: object, required: true}
+  output_schema:
+    resolution: {type: object}
+    resolution_confidence: {type: number}
+    reasoning: {type: string}
+  execution:
+    mode: sync
+    timeout_ms: 3000
+  constraints:
+    - 冲突解决必须可追溯
+  evaluation:
+    criteria:
+      - 解决率 >= 80%

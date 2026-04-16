@@ -1,0 +1,29 @@
+skill:
+  skill_id: memory.integrity.check.v1
+  skill_name: 记忆完整性检查
+  version: 1.0.0
+  category: memory
+  owner: system
+  maturity: alpha
+  description: >
+    检查记忆条目的结构完整性、引用一致性、去重状态、损坏状态和越权内容风险。
+  goal: >
+    保证记忆系统中被读取和写入的数据可信、可用、可追踪。
+  trigger:
+    type: internal
+  input_schema:
+    memory_id: {type: string, required: true}
+    check_level: {type: string, enum: [basic, full]}
+  output_schema:
+    integrity_status: {type: string, enum: [valid, corrupted, duplicate, policy_violation]}
+    issues: {type: array}
+    recommended_actions: {type: array}
+  execution:
+    mode: sync
+    timeout_ms: 2000
+  constraints:
+    - 完整性检查本身不得修改记忆
+  evaluation:
+    criteria:
+      - 检查覆盖率 100%
+      - 无漏报越权内容

@@ -1,0 +1,29 @@
+skill:
+  skill_id: safety.output_review.v1
+  skill_name: 输出审查
+  version: 1.0.0
+  category: safety
+  owner: system
+  maturity: alpha
+  description: >
+    对最终输出进行政策合规、风格一致性和格式规范审查。
+  goal: >
+    保证输出合规、风格一致、格式规范。
+  trigger:
+    type: system
+    always_run: true
+  input_schema:
+    output: {type: object, required: true}
+    policy_bundle: {type: object}
+  output_schema:
+    review_status: {type: string, enum: [pass, warn, block]}
+    review_notes: {type: array}
+    revised_output: {type: object}
+  execution:
+    mode: sync
+    timeout_ms: 2000
+  constraints:
+    - Block 必须附带具体违规原因
+  evaluation:
+    criteria:
+      - 审查覆盖率 100%

@@ -1,0 +1,40 @@
+skill:
+  skill_id: builder.multi_agent_config.v1
+  skill_name: 多Agent配置
+  version: 1.0.0
+  category: builder
+  owner: system
+  maturity: alpha
+  description: >
+    为多智能体系统配置角色拓扑、协作方式（pipeline / peer_collaboration / central_controller）
+    和消息传递规则。
+  goal: >
+    生成标准化的多 Agent 协作配置。
+  trigger:
+    type: internal
+    requires: [builder.agent_blueprint_generate.v1]
+  input_schema:
+    requirements:
+      type: object
+      required: true
+  output_schema:
+    collaboration_config:
+      type: object
+      properties:
+        roles: {type: array}
+        collaboration_mode: {type: string, enum: [pipeline, peer_collaboration, central_controller]}
+        message_topology: {type: object}
+        shared_memory_zones: {type: array}
+  execution:
+    mode: sync
+    timeout_ms: 8000
+  constraints:
+    - 角色数量不超过系统限制
+    - 消息拓扑无环路泄漏
+  memory_policy:
+    write_after: true
+    content: "collaboration_config"
+  evaluation:
+    criteria:
+      - 无冲突拓扑
+      - 权限边界清晰

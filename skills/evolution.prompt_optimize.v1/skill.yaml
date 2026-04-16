@@ -1,0 +1,30 @@
+skill:
+  skill_id: evolution.prompt_optimize.v1
+  skill_name: Prompt优化
+  version: 1.0.0
+  category: evolution
+  owner: system
+  maturity: alpha
+  description: >
+    基于反馈数据优化 System Prompt。
+  goal: >
+    在不破坏稳定性的前提下提升 Prompt 效果。
+  trigger:
+    type: internal
+    condition: "weekly_assess 发现 prompt 相关问题"
+  input_schema:
+    current_prompt: {type: string, required: true}
+    feedback_id: {type: string, required: true}
+  output_schema:
+    optimized_prompt: {type: string}
+    changes: {type: array}
+    stability_impact: {type: string, enum: [low, medium, high]}
+  execution:
+    mode: sync
+    timeout_ms: 5000
+  constraints:
+    - 优化必须通过 shadow_release 验证
+    - 高稳定性风险必须人工确认
+  evaluation:
+    criteria:
+      - 优化后效果提升率 >= 10%

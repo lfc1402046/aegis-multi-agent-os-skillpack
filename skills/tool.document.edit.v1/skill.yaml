@@ -1,0 +1,34 @@
+skill:
+  skill_id: tool.document.edit.v1
+  skill_name: 文档编辑
+  version: 1.0.0
+  category: tool
+  owner: system
+  maturity: alpha
+  description: >
+    编辑已有文档内容，支持追加、替换和删除部分内容。
+    所有编辑操作前自动创建备份版本。
+  goal: >
+    在权限范围内精确修改文档。
+  trigger:
+    type: internal
+  input_schema:
+    filepath: {type: string, required: true}
+    edit_type: {type: string, enum: [append, replace, delete], required: true}
+    content: {type: string}
+    search_pattern: {type: string}
+  output_schema:
+    document_id: {type: string}
+    status: {type: string, enum: [edited, failed]}
+    backup_id: {type: string}
+  execution:
+    mode: sync
+    timeout_ms: 3000
+  constraints:
+    - 编辑前自动备份
+    - 不得修改受保护文件
+  permissions:
+    - filesystem.write
+  evaluation:
+    criteria:
+      - 编辑成功率 >= 90%

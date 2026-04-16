@@ -1,0 +1,116 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["skill"],
+  "properties": {
+    "skill": {
+      "type": "object",
+      "required": ["skill_id", "skill_name", "version", "category", "description", "goal", "input_schema", "output_schema", "execution", "constraints"],
+      "properties": {
+        "skill_id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_.]*v\\d+$"
+        },
+        "skill_name": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["builder", "soul", "core_runtime", "memory", "safety", "reliability", "tool", "multi_agent", "evolution"]
+        },
+        "owner": {
+          "type": "string"
+        },
+        "maturity": {
+          "type": "string",
+          "enum": ["draft", "alpha", "beta", "stable"]
+        },
+        "description": {
+          "type": "string",
+          "minLength": 20
+        },
+        "goal": {
+          "type": "string"
+        },
+        "trigger": {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": ["user", "internal", "system"]
+            },
+            "always_run": {
+              "type": "boolean"
+            },
+            "requires": {
+              "type": "array",
+              "items": {"type": "string"}
+            },
+            "condition": {
+              "type": "string"
+            },
+            "scenarios": {
+              "type": "array",
+              "items": {"type": "string"}
+            }
+          }
+        },
+        "input_schema": {
+          "type": "object"
+        },
+        "output_schema": {
+          "type": "object"
+        },
+        "execution": {
+          "type": "object",
+          "required": ["mode"],
+          "properties": {
+            "mode": {
+              "type": "string",
+              "enum": ["sync", "async", "streaming"]
+            },
+            "timeout_ms": {
+              "type": "integer"
+            }
+          }
+        },
+        "constraints": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "memory_policy": {
+          "type": "object"
+        },
+        "evaluation": {
+          "type": "object",
+          "properties": {
+            "criteria": {
+              "type": "array",
+              "items": {"type": "string"}
+            }
+          }
+        },
+        "permissions": {
+          "type": "array",
+          "items": {"type": "string"}
+        },
+        "compatibility": {
+          "type": "object"
+        },
+        "test_coverage_target": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "sla_class": {
+          "type": "string",
+          "enum": ["standard", "critical"]
+        }
+      }
+    }
+  }
+}

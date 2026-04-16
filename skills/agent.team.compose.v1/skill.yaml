@@ -1,0 +1,28 @@
+skill:
+  skill_id: agent.team.compose.v1
+  skill_name: Agent团队组建
+  version: 1.0.0
+  category: multi_agent
+  owner: system
+  maturity: alpha
+  description: >
+    根据 Blueprint 配置组建多 Agent 团队。
+  goal: >
+    团队配置完整，角色无重叠。
+  trigger:
+    type: internal
+    requires: [builder.multi_agent_config.v1]
+  input_schema:
+    team_config: {type: object, required: true}
+  output_schema:
+    team_id: {type: string}
+    agents: {type: array}
+    topology: {type: string}
+  execution:
+    mode: sync
+    timeout_ms: 8000
+  constraints:
+    - 角色职责无重叠
+  evaluation:
+    criteria:
+      - 配置完整率 100%

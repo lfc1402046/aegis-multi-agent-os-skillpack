@@ -1,0 +1,29 @@
+# Execution Tools Pack
+module_id: execution_tools_pack
+module_name: Execution Tools Pack
+description: >
+  负责工具层外部执行能力：搜索、日历、文档、消息、数据库与 API 调用。
+  包含：web_search、document_create、document_edit、message_send、calendar_manage、database_query、api_invoke、workflow_execute。
+  所有工具 Skill 统一遵循"默认拒绝、明确授权后才执行"原则。
+owner: system
+maturity: alpha
+skills:
+  - skill_id: tool.search.web.v1
+  - skill_id: tool.document.create.v1
+  - skill_id: tool.document.edit.v1
+  - skill_id: tool.message.send.v1
+  - skill_id: tool.calendar.manage.v1
+  - skill_id: tool.database.query.v1
+  - skill_id: tool.api.invoke.v1
+  - skill_id: workflow.execute.v1
+dependencies:
+  - safety_reliability_pack
+  - core_agent_runtime_pack
+provides:
+  - Web Search
+  - Document Operations
+  - Message Sending
+  - Calendar Management
+  - Database Query
+  - API Invocation
+  - Workflow Execution

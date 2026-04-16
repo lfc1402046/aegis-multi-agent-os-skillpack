@@ -1,0 +1,24 @@
+# Soul Configuration Pack
+# 负责定义 Agent 的"灵魂层"
+module_id: soul_configuration_pack
+module_name: Soul Configuration Pack
+description: >
+  定义 Agent 的角色、人设、价值观、沟通风格、边界与系统提示。
+  让 Agent 从"大模型"升级为"可配置、可组合、可保存、可演化的 Agent 人格系统"。
+owner: system
+maturity: alpha
+skills:
+  - skill_id: soul.prompt_generate.v1
+  - skill_id: soul.role_define.v1
+  - skill_id: soul.personality_tune.v1
+  - skill_id: soul.values_config.v1
+  - skill_id: soul.communication_style.v1
+  - skill_id: soul.boundary_policy_define.v1
+  - skill_id: soul.profile_save.v1
+dependencies:
+  - memory_knowledge_pack
+provides:
+  - Agent Soul Prompt
+  - Role Profile
+  - Boundary Policy
+  - Communication Style Config

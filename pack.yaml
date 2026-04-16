@@ -1,0 +1,33 @@
+# Aegis Multi-Agent OS Skill Pack Manifest
+# Version: 1.0.0
+# Description: 面向单智能体与多智能体系统的系统级能力底座
+
+pack:
+  name: Aegis Multi-Agent OS Skill Pack
+  version: "1.0.0"
+  description: >
+    面向单智能体与多智能体系统的系统级能力底座。
+    目标：提供一套可安装、可配置、可治理、可测试、可扩展的 Agent OS 风格能力系统。
+    支持：单 Agent / 多 Agent 两种模式，Builder 引导式组装，Memory/Knowledge 管理，Safety/Reliability 治理。
+
+modules:
+  - soul_configuration_pack
+  - core_agent_runtime_pack
+  - memory_knowledge_pack
+  - safety_reliability_pack
+  - execution_tools_pack
+  - multi_agent_collaboration_pack
+  - evolution_governance_pack
+  - agent_builder_orchestrator
+
+blueprints:
+  - single_agent.efficient_assistant.v1
+  - single_agent.learning_tutor.v1
+  - multi_agent.research_team.v1
+  - multi_agent.brainstorm_team.v1
+  - multi_agent.daily_ops_team.v1
+
+runtime_contract_version: "1.0.0"
+
+author: Aegis Team
+license: MIT

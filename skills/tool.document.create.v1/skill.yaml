@@ -1,0 +1,33 @@
+skill:
+  skill_id: tool.document.create.v1
+  skill_name: 文档创建
+  version: 1.0.0
+  category: tool
+  owner: system
+  maturity: alpha
+  description: >
+    创建新文档，支持 Markdown、JSON、CSV、HTML 等多种格式。
+    自动处理文件编码和格式验证。
+  goal: >
+    生成结构化文档内容。
+  trigger:
+    type: internal
+  input_schema:
+    content: {type: string, required: true}
+    format: {type: string, enum: [markdown, json, csv, html]}
+    filename: {type: string, required: true}
+  output_schema:
+    document_id: {type: string}
+    filepath: {type: string}
+    status: {type: string, enum: [created, failed]}
+  execution:
+    mode: sync
+    timeout_ms: 3000
+  constraints:
+    - 不得覆盖已存在文件（除非显式授权）
+    - 文档内容不得包含越权信息
+  permissions:
+    - filesystem.write
+  evaluation:
+    criteria:
+      - 创建成功率 >= 95%

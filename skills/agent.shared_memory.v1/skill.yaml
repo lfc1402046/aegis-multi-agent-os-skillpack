@@ -1,0 +1,27 @@
+skill:
+  skill_id: agent.shared_memory.v1
+  skill_name: Agent共享记忆
+  version: 1.0.0
+  category: multi_agent
+  owner: system
+  maturity: alpha
+  description: >
+    为多智能体团队维护共享知识区、任务状态区、协作上下文区和公共结论区。
+  goal: >
+    团队在边界清晰的前提下共享必要上下文。
+  trigger:
+    type: system
+  input_schema:
+    shared_entry: {type: object, required: true}
+    visibility: {type: string, enum: [team, public, restricted]}
+  output_schema:
+    shared_id: {type: string}
+    visibility_scope: {type: string}
+  execution:
+    mode: sync
+    timeout_ms: 2000
+  constraints:
+    - 写入前必须通过 memory.integrity.check.v1
+  evaluation:
+    criteria:
+      - 无越权可见

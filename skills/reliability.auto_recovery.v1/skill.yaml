@@ -1,0 +1,29 @@
+skill:
+  skill_id: reliability.auto_recovery.v1
+  skill_name: 自动恢复
+  version: 1.0.0
+  category: reliability
+  owner: system
+  maturity: alpha
+  description: >
+    在检测到故障后，自动触发预设恢复流程。
+  goal: >
+    在无人介入情况下恢复基本功能。
+  trigger:
+    type: internal
+    condition: "health_check.v1 status=critical"
+  input_schema:
+    failure_report: {type: object, required: true}
+  output_schema:
+    recovery_actions: {type: array}
+    status: {type: string, enum: [recovered, partially_recovered, escalation_required]}
+    recovery_log: {type: array}
+  execution:
+    mode: sync
+    timeout_ms: 10000
+  constraints:
+    - 恢复操作必须可回滚
+    - 恢复失败必须触发 reliability.rollback.v1
+  evaluation:
+    criteria:
+      - 自动恢复成功率 >= 80%

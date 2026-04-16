@@ -1,0 +1,35 @@
+skill:
+  skill_id: tool.api.invoke.v1
+  skill_name: API调用
+  version: 1.0.0
+  category: tool
+  owner: system
+  maturity: alpha
+  description: >
+    调用授权的外部 API，提供安全的网络调用能力。
+    所有调用必须使用预授权的 API key，敏感数据必须脱敏后输出。
+  goal: >
+    API 调用安全，结果可信。
+  trigger:
+    type: internal
+  input_schema:
+    api_endpoint: {type: string, required: true}
+    method: {type: string, enum: [GET, POST, PUT, DELETE], required: true}
+    headers: {type: object}
+    body: {type: object}
+  output_schema:
+    response: {type: object}
+    status_code: {type: integer}
+    response_time_ms: {type: number}
+  execution:
+    mode: sync
+    timeout_ms: 15000
+  constraints:
+    - 必须使用预授权的 API key
+    - 敏感数据必须脱敏后输出
+    - 调用必须可审计
+  permissions:
+    - network.api
+  evaluation:
+    criteria:
+      - 调用成功率 >= 90%

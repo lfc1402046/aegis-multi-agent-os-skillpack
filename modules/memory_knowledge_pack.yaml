@@ -1,0 +1,22 @@
+# Memory Knowledge Pack
+module_id: memory_knowledge_pack
+module_name: Memory Knowledge Pack
+description: >
+  负责记忆检索、记忆写入、共享记忆同步、记忆完整性检查、备份与恢复。
+  支持短期、中期、长期及共享记忆管理。
+owner: system
+maturity: alpha
+skills:
+  - skill_id: memory.retrieve.v1
+  - skill_id: memory.write.v1
+  - skill_id: memory.sync.shared.v1
+  - skill_id: memory.integrity.check.v1
+  - skill_id: memory.backup.recover.v1
+dependencies:
+  - safety_reliability_pack
+provides:
+  - Memory Retrieval
+  - Memory Write
+  - Shared Memory Sync
+  - Memory Integrity Check
+  - Memory Backup & Recovery

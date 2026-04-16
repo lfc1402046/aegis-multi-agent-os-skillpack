@@ -1,0 +1,35 @@
+skill:
+  skill_id: soul.profile_save.v1
+  skill_name: Soul 配置持久化
+  version: 1.0.0
+  category: soul
+  owner: system
+  maturity: alpha
+  description: >
+    将 Soul 配置（角色、风格、价值观、边界）持久化为可复用 Profile。
+  goal: >
+    支持 Profile 版本管理和跨 Blueprint 复用。
+  trigger:
+    type: internal
+  input_schema:
+    soul_config:
+      type: object
+      required: true
+  output_schema:
+    profile_id: {type: string}
+    version: {type: string}
+    saved_at: {type: string, format: timestamp}
+    compatibility: {type: object}
+  execution:
+    mode: sync
+    timeout_ms: 5000
+  constraints:
+    - Profile 不得包含敏感明文
+    - 版本不可覆盖，只能新增
+  memory_policy:
+    write_after: true
+    content: "profile_id"
+  evaluation:
+    criteria:
+      - 唯一 profile_id
+      - 与 runtime_contract 版本匹配

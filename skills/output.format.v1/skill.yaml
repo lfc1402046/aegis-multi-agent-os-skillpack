@@ -1,0 +1,29 @@
+skill:
+  skill_id: output.format.v1
+  skill_name: 输出格式化
+  version: 1.0.0
+  category: core_runtime
+  owner: system
+  maturity: alpha
+  description: >
+    将 Skill 输出格式化为符合 Blueprint 要求的格式。
+  goal: >
+    所有 Skill 输出格式一致。
+  trigger:
+    type: system
+    always_run: true
+  input_schema:
+    raw_output: {type: object, required: true}
+    format_requirements: {type: object}
+  output_schema:
+    formatted_output: {type: object}
+    warnings: {type: array}
+  execution:
+    mode: sync
+    timeout_ms: 1000
+  constraints:
+    - 格式化不得改变语义
+    - 警告必须可追踪
+  evaluation:
+    criteria:
+      - 语义保真度 >= 99%

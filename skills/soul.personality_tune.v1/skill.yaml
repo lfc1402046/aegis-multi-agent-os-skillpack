@@ -1,0 +1,36 @@
+skill:
+  skill_id: soul.personality_tune.v1
+  skill_name: 人格调优
+  version: 1.0.0
+  category: soul
+  owner: system
+  maturity: alpha
+  description: >
+    调整 Agent 的严谨度、创造性、主动性、共情等维度，
+    为不同 Blueprint 配置不同的人格特征，支持多维度量化调优。
+  goal: >
+    为不同 Blueprint 配置不同的人格特征。
+  trigger:
+    type: user
+  input_schema:
+    dimensions:
+      type: object
+      properties:
+        rigor: {type: number, minimum: 0, maximum: 10}
+        creativity: {type: number, minimum: 0, maximum: 10}
+        proactivity: {type: number, minimum: 0, maximum: 10}
+        empathy: {type: number, minimum: 0, maximum: 10}
+  output_schema:
+    personality_config:
+      type: object
+      config: {type: object}
+      prompt_hints: {type: array}
+  execution:
+    mode: sync
+    timeout_ms: 3000
+  constraints:
+    - 配置值必须在合理范围内
+    - 人格调整不得绕过 Safety 策略
+  evaluation:
+    criteria:
+      - 配置值合理性

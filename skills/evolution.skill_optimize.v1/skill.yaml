@@ -1,0 +1,29 @@
+skill:
+  skill_id: evolution.skill_optimize.v1
+  skill_name: Skill优化
+  version: 1.0.0
+  category: evolution
+  owner: system
+  maturity: alpha
+  description: >
+    基于使用数据优化 Skill Schema 和执行策略。
+  goal: >
+    提升 Skill 命中率和执行效果。
+  trigger:
+    type: internal
+    condition: "skill 命中率 < 80%"
+  input_schema:
+    skill_id: {type: string, required: true}
+    performance_data: {type: object, required: true}
+  output_schema:
+    optimized_schema: {type: object}
+    expected_improvement: {type: number}
+  execution:
+    mode: sync
+    timeout_ms: 5000
+  constraints:
+    - 优化必须通过 shadow_release
+    - 必须与 Reliability 联动
+  evaluation:
+    criteria:
+      - 优化命中率提升 >= 5%
