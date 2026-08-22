@@ -1,82 +1,196 @@
-# Aegis Multi-Agent OS Skill Pack
+# 🛡️ Aegis Multi-Agent OS Skill Pack
 
-> 面向单智能体与多智能体系统的系统级能力底座。
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-blue.svg)](https://python.org)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Tests: 6/6 passing](https://img.shields.io/badge/Tests-6%2F6-brightgreen.svg)](#测试)
 
-## 目标
+> 面向单智能体与多智能体系统的**系统级能力底座**。
 
-提供一套**可安装、可配置、可治理、可测试、可扩展**的 Agent OS 风格能力系统。
-支持单 Agent 与多 Agent 两种模式，通过 Builder 引导式组装，快速生成稳定、可靠、具备记忆与治理能力的智能体系统。
+提供一套**可安装、可配置、可治理、可测试、可扩展**的 Agent OS 风格能力系统。支持单 Agent 与多 Agent 两种模式，通过 Builder 引擎、Registry 注册中心、Router 路由器、Orchestrator 编排器与 Tool System 工具系统，实现多智能体协同。
 
-## 核心模块
+---
 
-| 模块 | 说明 |
-|------|------|
-| **Builder Orchestrator** | 需求采集、蓝图生成、多 Agent 配置、推荐、策略生成 |
-| **Soul Configuration** | 角色、人格、价值观、沟通风格、边界策略 |
-| **Core Runtime** | 意图识别、目标澄清、任务拆解、计划、路由、上下文、会话管理 |
-| **Memory & Knowledge** | 短中长期记忆、共享记忆、完整性检查、备份恢复 |
-| **Safety & Reliability** | 输入净化、事实核查、幻觉防护、输出审查、健康检查、自动恢复、回滚 |
-| **Execution Tools** | 搜索、文档、消息、日历、数据库、API、工作流 |
-| **Multi-Agent Collaboration** | 组队、分发、消息总线、共享记忆、聚合、冲突、投票、流水线、主控 |
-| **Evolution & Governance** | 反馈收集、周/月评估、Prompt 优化、Skill 优化、灰度发布、版本比较 |
+## ⚡ 快速开始
 
-## 已收录 Skill（58个）
+```bash
+git clone https://github.com/lfc1402046/aegis-multi-agent-os-skillpack.git
+cd aegis-multi-agent-os-skillpack
 
-```
-Builder(5) + Soul(7) + Core Runtime(8) + Memory(5) + Safety/Reliability(8)
-+ Tool(8) + Multi-Agent(9) + Evolution(8) = 58 Skills
+# 跑演示
+python demo.py
+
+# 跑测试
+python tests.py
 ```
 
-## 预置 Blueprint（5个）
+---
 
-| Blueprint | 模式 | 协作方式 |
-|-----------|------|----------|
-| `single_agent.efficient_assistant.v1` | 单 Agent | — |
-| `single_agent.learning_tutor.v1` | 单 Agent | — |
-| `multi_agent.research_team.v1` | 多 Agent | Pipeline |
-| `multi_agent.brainstorm_team.v1` | 多 Agent | Peer Collaboration |
-| `multi_agent.daily_ops_team.v1` | 多 Agent | Central Controller |
+## 🧩 5 大核心模块
 
-## 目录结构
+| 模块 | 文件 | 职责 |
+|---|---|---|
+| **Agent 基类** | `agent.py` | 所有 Agent 必须继承的抽象类 |
+| **Registry** | `registry.py` | Agent 注册中心，支持按能力查找 |
+| **Router** | `router.py` | 任务路由（精准优先 > 通配符） |
+| **Orchestrator** | `orchestrator.py` | 编排器：单调用 / 并行 / 流水线 |
+| **Tool System** | `tools.py` | 工具注册与调用 |
+
+---
+
+## 🎯 4 种核心用法（来自 demo.py）
+
+### 用法 1：单 Agent 调用
+
+```python
+orch = Orchestrator()
+orch.add_agent(EchoAgent())
+
+result = orch.dispatch({"type": "echo", "input": "Hello Aegis"})
+# → {'status': 'success', 'agent': 'echo', 'output': 'Echo: Hello Aegis'}
+```
+
+### 用法 2：Agent 调用工具
+
+```python
+orch.add_tool("calculator", safe_calc, "安全计算")
+result = orch.dispatch({
+    "type": "math",
+    "input": "12 * 8 + 5",
+    "context": {"tools": orch.tools},
+})
+# → {'status': 'success', 'agent': 'math', 'output': '101'}
+```
+
+### 用法 3：串行流水线（占位符）
+
+```python
+tasks = [
+    {"type": "echo", "input": "长文本..."},
+    {"type": "summary", "input": "{step_1}"},  # 自动替换为 step_1 的 output
+]
+results = orch.pipeline(tasks)
+```
+
+### 用法 4：并行多视角
+
+```python
+results = orch.dispatch_parallel({"type": "echo", "input": "hi"})
+# 所有能处理此类型的 Agent 同时跑
+```
+
+---
+
+## 🏗️ 架构
+
+```
+                    ┌─────────────────────────┐
+                    │      Orchestrator        │
+                    │  (编排器：调度多 Agent)   │
+                    └───────────┬──────────────┘
+                                │
+              ┌─────────────────┼─────────────────┐
+              │                 │                 │
+       ┌──────▼──────┐  ┌──────▼──────┐  ┌──────▼──────┐
+       │   Router    │  │    Tools    │  │   Pipeline  │
+       │ (任务路由)  │  │  (工具系统) │  │  (流水线)   │
+       └──────┬──────┘  └──────▲──────┘  └──────▲──────┘
+              │                 │                 │
+              ▼                 │                 │
+       ┌──────────────┐        │                 │
+       │   Registry   │        │                 │
+       │  (Agent 注册) │        │                 │
+       └──────┬───────┘        │                 │
+              │                │                 │
+       ┌──────▼───────┬────────┴──┬──────────────┘
+       │              │           │
+   ┌───▼───┐    ┌────▼────┐  ┌───▼────┐
+   │ Echo  │    │  Math   │  │Summary │
+   │ Agent │    │  Agent  │  │ Agent  │
+   └───────┘    └─────────┘  └────────┘
+```
+
+---
+
+## 📦 项目结构
 
 ```
 aegis-multi-agent-os-skillpack/
-├─ pack.yaml                    # Pack 清单
-├─ modules/                      # 8 个模块定义
-├─ skills/                      # 58 个 Skill Schema
-├─ blueprints/                  # 5 个 Blueprint 模板
-├─ runtime/
-│   └─ runtime-contract.yaml   # 统一执行协议
-├─ schemas/
-│   └─ skill-schema.json       # Skill YAML Schema
-├─ docs/
-├─ tests/
-├─ examples/
-└─ tools/
-    └─ validate_skills.py       # Schema 校验脚本
+├── agent.py              # Agent 抽象基类
+├── registry.py           # Agent 注册中心
+├── router.py             # 任务路由
+├── orchestrator.py       # 编排器
+├── tools.py              # 工具系统
+├── example_agents.py     # 3 个示例 Agent
+├── demo.py               # 演示脚本（4 种用法）
+├── tests.py              # 6 个单元测试
+├── blueprints/           # 部署蓝图（预留）
+├── schemas/              # 数据模型（预留）
+├── runtime/              # 运行时（预留）
+├── skills/               # 内置技能（预留）
+├── tools/                # 内置工具（预留）
+└── docs/                 # 架构文档（预留）
 ```
 
-## 快速开始
+---
+
+## 🧪 测试
 
 ```bash
-# 校验所有 Skill Schema
-python tools/validate_skills.py
-
-# 查看 Runtime Contract
-cat runtime/runtime-contract.yaml
+python tests.py
 ```
 
-## 文档
+**结果：6/6 通过**
 
-- [Architecture](docs/architecture.md)
-- [Installation](docs/installation.md)
-- [Skill Authoring Guide](docs/skill-authoring-guide.md)
-- [Blueprint Guide](docs/blueprint-guide.md)
-- [Runtime Contract](docs/runtime-contract.md)
-- [Safety & Reliability](docs/safety-and-reliability.md)
-- [Memory System](docs/memory-system.md)
-- [Multi-Agent Orchestration](docs/multi-agent-orchestration.md)
+| 测试 | 验证内容 |
+|---|---|
+| `test_dispatch_echo` | 单 Agent 调用 |
+| `test_dispatch_math_uses_tool` | Agent 调用工具 |
+| `test_exact_match_priority_over_wildcard` | 精准匹配优先于通配符 |
+| `test_wildcard_fallback` | 未知类型兜底 |
+| `test_pipeline_placeholder` | 流水线占位符替换 |
+| `test_parallel_dispatch` | 并行多视角分派 |
 
-## 许可证
+---
 
-MIT License
+## 🛠️ 扩展指南
+
+### 添加自定义 Agent
+
+```python
+from agent import Agent
+
+class MyAgent(Agent):
+    def __init__(self):
+        super().__init__("my_agent", capabilities=["my_task"])
+
+    def handle(self, task: dict) -> dict:
+        # 你的逻辑
+        return {"status": "success", "agent": self.name, "output": "..."}
+
+orch.add_agent(MyAgent())
+```
+
+### 添加自定义工具
+
+```python
+def my_tool(arg1: str) -> str:
+    return f"processed: {arg1}"
+
+orch.add_tool("my_tool", my_tool, "我的工具")
+```
+
+---
+
+## 🎯 设计原则
+
+1. **能力声明式** — Agent 通过 `capabilities` 声明能处理的任务类型
+2. **精准优先** — 路由时精准匹配优先于通配符
+3. **工具解耦** — 工具独立于 Agent，可被任意 Agent 调用
+4. **优雅失败** — 无匹配 Agent 时返回详细错误信息
+5. **可观测** — 每个结果都包含 `agent` 字段，便于追溯
+
+---
+
+## License
+
+MIT — 随便用，保留出处即可。
